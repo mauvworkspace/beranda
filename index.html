@@ -67,7 +67,7 @@ body.night #info{background:var(--a);color:var(--on)}
 #bgImg{animation:drift 40s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#bgImg{animation:none}}
 /* Plash: sisakan ruang untuk menu bar dan Dock */
-html.is-plash-app #stage{top:30px}
+#notch{display:none!important}
 #focusC button{white-space:nowrap}#focusC #startB,#focusC #startB~button{padding:4px 9px;font-size:12px}
 body.night #center{filter:drop-shadow(0 1px 3px #0b1636cc)}
 </style>
@@ -264,7 +264,13 @@ function scene(ms){
 let lastFrame=0;(function loop(ms=0){if(!lastFrame||($("bgImg").hidden&&$("bgVid").hidden&&ms-lastFrame>40)){scene(ms);lastFrame=ms}requestAnimationFrame(loop)})();
 
 /* ---------- skala layar ---------- */
-function fit(){const plash=document.documentElement.classList.contains("is-plash-app"),vh=innerHeight-(plash?120:0),s=Math.min(innerWidth/1060,vh/620)*.87;Object.assign($("stage").style,{transform:`scale(${s})`,width:innerWidth/s+"px",height:vh/s+"px"});if(times.length)arc(nowH())}
+function fit(){const plash=document.documentElement.classList.contains("is-plash-app");
+  /* di Plash: sisakan ruang untuk menu bar (kalau jendelanya menutupi) dan Dock; bisa diatur lewat ?dock=110 */
+  const q=new URLSearchParams(location.search).get("dock"),top=plash?(innerHeight>=screen.height?30:0):0,bottom=plash?(q===null?85:Math.max(0,+q||0)):0,
+  vh=innerHeight-top-bottom,s=Math.min(innerWidth/1060,vh/620)*.87;
+  Object.assign($("stage").style,{top:top+"px",transform:`scale(${s})`,width:innerWidth/s+"px",height:vh/s+"px"});if(times.length)arc(nowH())}
+/* Plash bisa menambahkan class setelah halaman selesai dimuat */
+new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 addEventListener("resize",fit);
 fillCities();loadDay();drawTasks();drawCal();fit();tick();drawTimer();weather();
 setInterval(tick,1000);setInterval(drawTimer,250);setInterval(weather,9e5);
