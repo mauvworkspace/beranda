@@ -175,11 +175,12 @@ function prayer(date,lat,lon){
   const H=alt=>Math.acos((Math.sin(alt*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))/R/15;
   const asr=Math.atan(1/(1+Math.tan(Math.abs(lat*R-dec))))/R;
   const out=[noon-H(-20),noon,noon+H(asr),noon+H(-.833),noon+H(-18)].map(t=>t+2/60);out.terbit=noon-H(-.833)-2/60;return out}
-const CITIES=[["Jakarta",-6.2,106.82],["Denpasar",-8.65,115.22],["Bandung",-6.91,107.61],["Yogyakarta",-7.8,110.37],["Surabaya",-7.25,112.75],["Medan",3.59,98.67],["Makassar",-5.15,119.43]];
-let loc=store.get("loc",null)||CITIES[tz===8?1:0];
+const CITIES=[["Boyolali",-7.53,110.6],["Jakarta",-6.2,106.82],["Denpasar",-8.65,115.22],["Bandung",-6.91,107.61],["Yogyakarta",-7.8,110.37],["Surabaya",-7.25,112.75],["Medan",3.59,98.67],["Makassar",-5.15,119.43]];
+const HOME=CITIES[0];
+let loc=store.get("auto2",true)?HOME:store.get("loc",null)||HOME;
 function fillCities(){const list=[...CITIES];if(!list.some(c=>c[0]===loc[0]))list.push(loc);
   $("city").replaceChildren(...list.map(c=>el("option",{textContent:c[0],selected:c[0]===loc[0]})),el("option",{textContent:"📍 Deteksi otomatis",value:"geo"}))}
-$("city").onchange=e=>{const v=e.target.value;auto=v==="geo";store.set("auto",auto);
+$("city").onchange=e=>{const v=e.target.value;auto=v==="geo";store.set("auto2",auto);
   if(auto){fillCities();detect()}else setLoc(CITIES.find(c=>c[0]===v)||loc)};
 
 /* ---------- cuaca (Open-Meteo, gratis untuk pemakaian pribadi) ---------- */
@@ -255,16 +256,27 @@ function drawSholat(d,h){
   $("sTimes").replaceChildren(...[["Subuh",t[0]],["Terbit",t.terbit],["Dzuhur",t[1]],["Ashar",t[2]],["Maghrib",t[3]],["Isya",t[4]]].map(([n,v])=>el("span",{className:n===now&&!gap?"now":""},el("em",{textContent:n}),hm(mnt(v)))));
   $("sLoc").textContent=`📍 ${loc[0]}  •  ${wx?`${wx.temp}° ${wx.text}`:"Cuaca belum tersedia"}`}
 
-/* ---------- lokasi otomatis: GPS, kalau ditolak pakai perkiraan dari IP ---------- */
-let auto=store.get("auto",true);
+/* ---------- lokasi otomatis ----------
+   1) GPS kalau diizinkan.
+   2) Kalau tidak: perkiraan IP. IP sering menunjuk kota lain, jadi kota IP yang pertama terlihat
+      dianggap "lagi di rumah" (Boyolali); kalau kota IP berubah, baru ikut kota itu. */
+let auto=store.get("auto2",true);
 function setLoc(c){loc=c;store.set("loc",loc);fillCities();weather();tick()}
+const km=(a,b,c,d)=>111*Math.hypot(a-c,(b-d)*Math.cos(a*R));
 async function byIP(){try{const j=await(await fetch("https://get.geojs.io/v1/ip/geo.json")).json(),la=+j.latitude,lo=+j.longitude;
-  if(auto&&isFinite(la)&&isFinite(lo))setLoc([`${j.city||j.region||"Lokasi saya"} (perkiraan IP)`,+la.toFixed(2),+lo.toFixed(2)])}catch{}}
+  if(!auto||!isFinite(la)||!isFinite(lo))return;
+  let base=store.get("ipRumah",null);if(!base){base=[la,lo];store.set("ipRumah",base)}
+  if(km(la,lo,...base)<40||km(la,lo,HOME[1],HOME[2])<40)setLoc(HOME);
+  else setLoc([`${j.city||j.region||"Lokasi lain"} (perkiraan IP)`,+la.toFixed(2),+lo.toFixed(2)])}catch{}}
+async function byGPS(la,lo){let name="Lokasi saya (GPS)";
+  try{const j=await(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=id`)).json();
+    name=j.city||j.locality||j.principalSubdivision||name}catch{}
+  if(auto)setLoc([name,+la.toFixed(2),+lo.toFixed(2)])}
 function detect(){if(!auto)return;let done=false;
   const fail=()=>{if(!done){done=true;byIP()}};
   if(!navigator.geolocation)return fail();
   setTimeout(fail,9000);
-  navigator.geolocation.getCurrentPosition(p=>{done=true;if(auto)setLoc(["Lokasi saya (GPS)",+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)])},fail,{timeout:8000,maximumAge:36e5})}
+  navigator.geolocation.getCurrentPosition(p=>{done=true;if(auto)byGPS(p.coords.latitude,p.coords.longitude)},fail,{timeout:8000,maximumAge:6e5})}
 
 /* ---------- wallpaper: digambar dengan kode ---------- */
 const cv=$("bg"),g=cv.getContext("2d");
