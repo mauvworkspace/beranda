@@ -70,6 +70,15 @@ body.night #info{background:var(--a);color:var(--on)}
 #notch{display:none!important}
 #focusC button{white-space:nowrap}#focusC #startB,#focusC #startB~button{padding:4px 9px;font-size:12px}
 body.night #center{filter:drop-shadow(0 1px 3px #0b1636cc)}
+#info{top:322px;width:430px;white-space:normal;border-radius:18px;padding:11px 16px;text-align:left;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line)}
+body.night #info{background:var(--glass);color:var(--ink)}
+#info .top{display:flex;justify-content:space-between;align-items:center}#info b{font-size:14px}#info small{display:block;font-size:11px;font-weight:500;opacity:.8}
+#sCount{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}#info.soon #sCount{color:#ffb020}
+#info .bar{height:4px;border-radius:4px;background:var(--line);margin:7px 0 8px;overflow:hidden}#sBar{display:block;height:100%;background:var(--a)}#info.soon #sBar{background:#ffb020}
+#sTimes{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:12px;font-variant-numeric:tabular-nums}#sTimes span{padding:3px 0;border-radius:8px}#sTimes em{display:block;font-style:normal;font-size:10px;font-weight:500;opacity:.8}#sTimes .now{background:var(--a);color:var(--on)}
+#sLoc{margin-top:6px;text-align:center}
+@media (max-width:760px){#center{height:500px}#info{width:calc(100% - 20px)}}
+#city{flex:1.7!important;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -83,7 +92,7 @@ body.night #center{filter:drop-shadow(0 1px 3px #0b1636cc)}
     <ul id="tasks"></ul><form id="taskF"><input id="taskI" placeholder="Tambah tugas" aria-label="Tugas baru"><button>Tambah</button></form></section>
   <section class="card" id="noteC"><h2>Catatan</h2><textarea id="note" aria-label="Catatan" spellcheck="false" placeholder="Tulis di sini…"></textarea></section>
 
-  <div id="center"><svg id="arc"></svg><div id="clock"></div><div id="date"></div><div id="info"></div></div>
+  <div id="center"><svg id="arc"></svg><div id="clock"></div><div id="date"></div><div id="info"><div class="top"><div><b id="sTitle"></b><small id="sEnd"></small></div><strong id="sCount"></strong></div><div class="bar"><i id="sBar"></i></div><div class="times" id="sTimes"></div><small id="sLoc"></small></div></div>
 
   <div class="card" id="set"><select id="city" aria-label="Lokasi"></select><select id="look" aria-label="Suasana"><option value="">Otomatis</option><option value="day">Siang</option><option value="dusk">Sore</option><option value="night">Malam</option></select></div>
   <section class="card" id="calC"><h2><span id="month"></span><span class="nav"><button id="prev" aria-label="Bulan sebelumnya">‹</button><button id="home" aria-label="Hari ini">•</button><button id="next" aria-label="Bulan berikutnya">›</button></span></h2>
@@ -165,13 +174,13 @@ function prayer(date,lat,lon){
   let eqt=((q/15-ra)%24+36)%24-12;const noon=12+tz-lon/15-eqt;
   const H=alt=>Math.acos((Math.sin(alt*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))/R/15;
   const asr=Math.atan(1/(1+Math.tan(Math.abs(lat*R-dec))))/R;
-  return [noon-H(-20),noon,noon+H(asr),noon+H(-.833),noon+H(-18)].map(t=>t+2/60)}
+  const out=[noon-H(-20),noon,noon+H(asr),noon+H(-.833),noon+H(-18)].map(t=>t+2/60);out.terbit=noon-H(-.833)-2/60;return out}
 const CITIES=[["Jakarta",-6.2,106.82],["Denpasar",-8.65,115.22],["Bandung",-6.91,107.61],["Yogyakarta",-7.8,110.37],["Surabaya",-7.25,112.75],["Medan",3.59,98.67],["Makassar",-5.15,119.43]];
 let loc=store.get("loc",null)||CITIES[tz===8?1:0];
 function fillCities(){const list=[...CITIES];if(!list.some(c=>c[0]===loc[0]))list.push(loc);
-  $("city").replaceChildren(...list.map(c=>el("option",{textContent:c[0],selected:c[0]===loc[0]})),el("option",{textContent:"📍 Lokasi saya",value:"geo"}))}
-$("city").onchange=e=>{const v=e.target.value,set=c=>{loc=c;store.set("loc",loc);fillCities();weather();tick()};
-  if(v==="geo")navigator.geolocation.getCurrentPosition(p=>set(["Lokasi saya",+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)]),fillCities);else set(CITIES.find(c=>c[0]===v)||loc)};
+  $("city").replaceChildren(...list.map(c=>el("option",{textContent:c[0],selected:c[0]===loc[0]})),el("option",{textContent:"📍 Deteksi otomatis",value:"geo"}))}
+$("city").onchange=e=>{const v=e.target.value;auto=v==="geo";store.set("auto",auto);
+  if(auto){fillCities();detect()}else setLoc(CITIES.find(c=>c[0]===v)||loc)};
 
 /* ---------- cuaca (Open-Meteo, gratis untuk pemakaian pribadi) ---------- */
 let wx=null;
@@ -228,8 +237,34 @@ function tick(){
   $("date").replaceChildren(long(d),el("small",{textContent:sub(d)}));
   $("greet").textContent="Selamat "+(h<4?"malam":h<11?"pagi":h<15?"siang":h<18.5?"sore":"malam");
   $("nName").textContent=`${NAMES[k]} ${hm(t%24)}`;$("nLeft").textContent=`−${min/60|0}.${pad(min%60)}`;
-  $("info").textContent=[`${NAMES[k]} ${hm(t%24)}`,sisa,wx?`${wx.temp}° ${wx.text}`:"Cuaca belum tersedia"].join("  •  ");
+  drawSholat(d,h);
   media(h);arc(h)}
+
+/* ---------- hitung mundur sholat ---------- */
+const mnt=t=>Math.round(t*60)/60, hms=x=>{const n=Math.max(0,Math.ceil(x*3600-1e-6));return `${pad(n/3600|0)}:${pad(n/60%60|0)}:${pad(n%60)}`};
+function drawSholat(d,h){
+  const day=o=>prayer(new Date(+d+o*864e5),loc[1],loc[2]),y=day(-1),t=day(0),b=day(1);
+  const list=[["Isya",y[4]-24],["Subuh",t[0]],["Terbit",t.terbit],["Dzuhur",t[1]],["Ashar",t[2]],["Maghrib",t[3]],["Isya",t[4]],["Subuh",b[0]+24]].map(([n,v])=>[n,mnt(v)]);
+  let k=0;while(k<list.length-2&&list[k+1][1]<=h)k++;
+  const [now,start]=list[k],[next,end]=list[k+1],gap=now==="Terbit",left=end-h;
+  $("sTitle").textContent=gap?"Menuju Dzuhur":`Sisa waktu ${now}`;
+  $("sEnd").textContent=gap?`Dzuhur masuk pukul ${hm(end%24)}`:`Habis pukul ${hm(end%24)} (${next==="Terbit"?"matahari terbit":"masuk "+next})`;
+  $("sCount").textContent=hms(left);
+  $("sBar").style.width=Math.min(100,Math.max(0,(h-start)/(end-start)*100))+"%";
+  $("info").classList.toggle("soon",left<.25);
+  $("sTimes").replaceChildren(...[["Subuh",t[0]],["Terbit",t.terbit],["Dzuhur",t[1]],["Ashar",t[2]],["Maghrib",t[3]],["Isya",t[4]]].map(([n,v])=>el("span",{className:n===now&&!gap?"now":""},el("em",{textContent:n}),hm(mnt(v)))));
+  $("sLoc").textContent=`📍 ${loc[0]}  •  ${wx?`${wx.temp}° ${wx.text}`:"Cuaca belum tersedia"}`}
+
+/* ---------- lokasi otomatis: GPS, kalau ditolak pakai perkiraan dari IP ---------- */
+let auto=store.get("auto",true);
+function setLoc(c){loc=c;store.set("loc",loc);fillCities();weather();tick()}
+async function byIP(){try{const j=await(await fetch("https://get.geojs.io/v1/ip/geo.json")).json(),la=+j.latitude,lo=+j.longitude;
+  if(auto&&isFinite(la)&&isFinite(lo))setLoc([`${j.city||j.region||"Lokasi saya"} (perkiraan IP)`,+la.toFixed(2),+lo.toFixed(2)])}catch{}}
+function detect(){if(!auto)return;let done=false;
+  const fail=()=>{if(!done){done=true;byIP()}};
+  if(!navigator.geolocation)return fail();
+  setTimeout(fail,9000);
+  navigator.geolocation.getCurrentPosition(p=>{done=true;if(auto)setLoc(["Lokasi saya (GPS)",+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)])},fail,{timeout:8000,maximumAge:36e5})}
 
 /* ---------- wallpaper: digambar dengan kode ---------- */
 const cv=$("bg"),g=cv.getContext("2d");
@@ -273,7 +308,7 @@ function fit(){const plash=document.documentElement.classList.contains("is-plash
 new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 addEventListener("resize",fit);
 fillCities();loadDay();drawTasks();drawCal();fit();tick();drawTimer();weather();
-setInterval(tick,1000);setInterval(drawTimer,250);setInterval(weather,9e5);
+setInterval(tick,1000);setInterval(drawTimer,250);setInterval(weather,9e5);detect();setInterval(detect,18e5);
 /* ---------- gerak di atas wallpaper: awan, kabut, riak air, bintang, hujan ---------- */
 (()=>{const c=$("fx"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const R=n=>Array.from({length:n},()=>[Math.random(),Math.random(),Math.random()]);
