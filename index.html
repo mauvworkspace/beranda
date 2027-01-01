@@ -98,7 +98,12 @@ h3{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute
 #calC .nav button{background:var(--glass);border-radius:7px;font-size:13px;padding:1px 8px;margin-left:4px}
 #month{display:block;font-size:12px;font-weight:700;margin-top:8px}
 .cal{margin-top:6px;font-size:11px;row-gap:1px}.cal b{font-size:9px;text-transform:uppercase}.cal button{width:25px;height:21px;border-radius:6px;font-size:11px}
-.cal .sun{color:var(--ink)}
+.cal .sun,.cal .libur{color:#c62f22;font-weight:700}body.night .cal .sun,body.night .cal .libur{color:#ff8a7a}
+.cal .cuti{background:#d4483b30;color:#c62f22}body.night .cal .cuti{color:#ff8a7a}
+.cal .peri{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--a)}
+.cal .today,body.night .cal .today{color:var(--on)}.cal .today.libur,body.night .cal .today.libur{background:#c62f22;color:#fff}
+#hol{max-height:108px;margin-top:8px;font-size:10.5px;line-height:1.4}#hol li{display:flex;gap:6px;padding:1px 4px;border-radius:5px}
+#hol b{flex:none;width:15px;text-align:right}#hol .l b,#hol .c b{color:#c62f22}body.night #hol .l b,body.night #hol .c b{color:#ff8a7a}#hol .on{background:var(--glass);font-weight:700}
 #day{margin-top:8px;padding-top:8px}#day b{display:none}#dSub,#twin{display:none}#events{max-height:38px;font-size:11px;color:var(--mute)}
 #todoC{flex:1;min-height:170px;display:flex;flex-direction:column}
 #filters{display:flex;gap:5px;margin-top:8px}#filters button{background:var(--glass);color:var(--ink);font-weight:500;font-size:10px;padding:3px 10px;box-shadow:inset 0 0 0 1px var(--line)}#filters button.on{color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
@@ -116,6 +121,28 @@ h3{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute
 body.night #jurnal{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-filter:blur(30px) brightness(.55)}
 #jurnal textarea{display:block;width:100%;height:190px;margin:10px 0;resize:none}
 @media (max-width:760px){.col,#bottom{position:static;width:auto}.col{margin-bottom:10px}#rows{flex-direction:column;width:100%}.row{width:auto;height:auto}#jurnal{position:fixed;width:92%}#noteC{height:220px}#todoC{height:300px}#calC{height:auto}}
+#bmkg{margin-top:9px;padding:8px 9px;border-radius:10px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-size:10.5px;line-height:1.4}
+#bmkg div{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;color:var(--mute)}#bmkg div b{color:#9a5b00;letter-spacing:.03em}body.night #bmkg div b{color:#ffcf6b}
+#bmkg p{margin-top:3px;font-weight:600}
+.side{position:absolute;width:200px;bottom:120px;height:170px;display:flex;flex-direction:column}
+#sysBody{font-size:10.5px;margin-top:5px}#sysBody .g{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}#sysBody small{display:block;font-size:9px}#sysBody b{font-variant-numeric:tabular-nums}
+#sysBody .bar{height:3px;border-radius:9px;background:var(--line);margin-top:2px}#sysBody .bar i{display:block;height:100%;border-radius:9px;background:var(--a)}
+#sysBody .top{margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sysBody .off{line-height:1.5;color:var(--mute);margin-top:8px}
+#doaText{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.5;padding:4px 0;white-space:pre-line}
+#doa .nav{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--mute)}#doa .nav button,#doaAdd{background:none;color:var(--ink);padding:0 6px;font-size:14px}
+#doaBox{position:absolute;left:50%;top:50%;translate:-50% -50%;width:420px;z-index:6;backdrop-filter:blur(30px) brightness(1.15);-webkit-backdrop-filter:blur(30px) brightness(1.15)}
+body.night #doaBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-filter:blur(30px) brightness(.55)}
+#doaBox textarea{display:block;width:100%;height:90px;margin:8px 0;resize:none}#doaList{max-height:130px;font-size:12px;margin-bottom:10px}#doaList li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}#doaList span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#doaList .del{opacity:.8}
+#ayat{max-width:520px}
+.col{gap:8px}.col>.card{padding:10px 12px}.col>#set{padding:6px}
+.col>.side{position:relative;inset:auto;width:auto;height:auto;flex:none}.col>#doa{height:128px}
+#noteC{min-height:64px}#todoC{min-height:150px}#hol{max-height:46px;margin-top:6px}#day{margin-top:6px;padding-top:6px}
+#doaText{font-size:11.5px;align-items:safe center}
+#day h3{display:none}#day{border-top:0;padding-top:0}#day input,#day form button{padding-top:3px;padding-bottom:3px;height:26px}#events:has(li:only-child:not(:has(button))){display:none}
+.col>#doa{height:112px}#todoC{position:relative}#todoC #count{position:absolute;top:10px;right:12px}#todoC form{margin-top:6px}#todoC input,#todoC form button{height:26px;padding-top:3px;padding-bottom:3px}#filters{margin-top:5px}#tasks li{padding:4px 0}#sysBody{margin-top:3px}#sysBody .g{gap:3px 10px}#sysBody .top{margin-top:4px}
+#miniDate{padding-bottom:6px}.chips{margin-top:6px}#bmkg{margin-top:6px;padding:6px 8px}#mini{font-size:34px}
+#timer{font-size:32px}#phase{margin-top:2px}#focusC .prog{margin:2px 0 7px}.modes{margin-top:5px}#sesi{margin-top:3px}
+@media (max-width:760px){.side{position:static;width:auto;margin-bottom:10px}#doaBox{position:fixed;width:92%}}
 </style>
 </head>
 <body>
@@ -128,20 +155,22 @@ body.night #jurnal{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-f
   <div id="center"><svg id="arc"></svg><div id="clock"></div><div id="date"></div><div id="info"></div></div>
 
   <div class="col" id="leftCol">
-    <section class="card"><div id="place"></div><div class="now"><span id="mini"></span><span id="temp"></span></div><div id="miniDate"></div><div class="chips" id="chips"></div></section>
+    <section class="card"><div id="place"></div><div class="now"><span id="mini"></span><span id="temp"></span></div><div id="miniDate"></div><div class="chips" id="chips"></div><div id="bmkg"><div><b>BMKG · PERINGATAN DINI</b><span id="bmkgAt"></span></div><p id="bmkgText">Memuat…</p></div></section>
     <section class="card" id="focusC"><h3>🍅 Pomodoro</h3><div id="phase"></div><div id="timer"></div><div class="prog"><i id="tprog"></i></div>
       <div class="btns"><button id="startB"></button><button class="ghost" id="resetB">↺ Reset</button><button class="ghost" id="skipB">⏭ Lewati</button></div>
       <div class="btns modes" id="modes"><button data-m="25">Fokus 25</button><button data-m="5">Istirahat 5</button><button data-m="15">Panjang 15</button></div><small id="sesi"></small></section>
     <button class="card" id="jurnalC"><span>📔</span><span><b>Jurnal Hari Ini</b><small id="jState"></small></span><i>›</i></button>
     <section class="card" id="noteC"><h3>📌 Catatan kecil</h3><textarea id="note" aria-label="Catatan" spellcheck="false" placeholder="Ketik catatan cepat di sini…"></textarea></section>
+  <section class="card side" id="sys"><h3>🖥️ Sistem<small id="sysHead"></small></h3><div id="sysBody"></div></section>
   </div>
 
   <div class="col" id="rightCol">
     <div class="card" id="set"><select id="city" aria-label="Lokasi"></select><select id="look" aria-label="Suasana"><option value="">Otomatis</option><option value="day">Siang</option><option value="dusk">Sore</option><option value="night">Malam</option></select></div>
     <section class="card" id="calC"><h3>🗓️ Kalender</h3><h2><span id="month"></span><span class="nav"><button id="prev" aria-label="Bulan sebelumnya">‹</button><button id="home" aria-label="Hari ini">•</button><button id="next" aria-label="Bulan berikutnya">›</button></span></h2>
-      <div class="cal" id="cal"></div><div id="day"><b id="dTitle"></b><div id="dSub"></div><h3>Agenda</h3><form id="evF"><input id="evI" placeholder="Tambah agenda…" aria-label="Agenda baru"><button>+</button></form><ul id="events"></ul><div id="twin"></div></div></section>
+      <div class="cal" id="cal"></div><ul id="hol"></ul><div id="day"><b id="dTitle"></b><div id="dSub"></div><h3>Agenda</h3><form id="evF"><input id="evI" placeholder="Tambah agenda…" aria-label="Agenda baru"><button>+</button></form><ul id="events"></ul><div id="twin"></div></div></section>
     <section class="card" id="todoC"><h3>✅ To-do</h3><form id="taskF"><input id="taskI" placeholder="Tambah tugas…" aria-label="Tugas baru"><button>+</button></form>
       <div id="filters"><button class="on" data-f="all">Semua</button><button data-f="open">Belum</button><button data-f="done">Selesai</button></div><ul id="tasks"></ul><small id="count"></small></section>
+  <section class="card side" id="doa"><h3>🤲 Doa<button id="doaAdd" aria-label="Isi doa">＋</button></h3><div id="doaText"></div><div class="nav"><button id="doaPrev" aria-label="Sebelumnya">‹</button><span id="doaNo"></span><button id="doaNext" aria-label="Berikutnya">›</button></div></section>
   </div>
 
   <div id="bottom">
@@ -151,6 +180,8 @@ body.night #jurnal{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-f
       <section class="card row" id="waterC"><h3>💧 Minum air<small id="wCount"></small></h3><div class="glasses" id="water"></div></section>
     </div>
   </div>
+
+  <section class="card" id="doaBox" hidden><h3>🤲 Doa saya</h3><form id="doaF" style="display:block;margin:0"><textarea id="doaI" aria-label="Doa baru" placeholder="Tulis doa di sini…"></textarea><div class="btns"><button style="width:auto">Simpan doa</button><button type="button" class="ghost" id="doaClose">Tutup</button></div></form><ul id="doaList"></ul></section>
 
   <section class="card" id="jurnal" hidden><h3>📔 Jurnal hari ini</h3><textarea id="jText" aria-label="Jurnal hari ini" placeholder="Hari ini…"></textarea><div class="btns"><button id="jClose">Selesai</button></div></section>
 </main>
@@ -181,6 +212,21 @@ $("filters").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;[...$(
 $("taskF").onsubmit=e=>{e.preventDefault();const t=$("taskI").value.trim();if(t){tasks.push({t,d:false});$("taskI").value="";drawTasks()}};
 $("note").value=store.get("note","");$("note").oninput=e=>store.set("note",e.target.value);
 
+/* ---------- libur (SKB 3 Menteri 2027), cuti bersama, dan hari peringatan ---------- */
+const LIBUR={2027:{"1-1":"Tahun Baru Masehi","1-5":"Isra Mikraj","2-6":"Tahun Baru Imlek","3-8":"Hari Raya Nyepi","3-10":"Idulfitri 1448 H","3-11":"Idulfitri 1448 H","3-26":"Wafat Yesus Kristus","3-28":"Paskah","5-1":"Hari Buruh","5-6":"Kenaikan Yesus Kristus","5-17":"Iduladha 1448 H","5-20":"Hari Raya Waisak","6-1":"Hari Lahir Pancasila","6-6":"Tahun Baru Islam 1449 H","8-15":"Maulid Nabi","8-17":"Proklamasi Kemerdekaan RI","12-25":"Hari Natal","12-26":"Isra Mikraj"}};
+const CUTI={2027:{"2-5":"Imlek","3-9":"Idulfitri","3-12":"Idulfitri","3-15":"Idulfitri","3-25":"Wafat Yesus Kristus","5-18":"Iduladha","5-19":"Waisak","12-24":"Natal"}};
+const TETAP={"1-1":"Tahun Baru Masehi","5-1":"Hari Buruh","6-1":"Hari Lahir Pancasila","8-17":"Proklamasi Kemerdekaan RI","12-25":"Hari Natal"};
+const PERINGATAN={"1-3":"Hari Amal Bakti Kemenag","2-9":"Hari Pers Nasional","3-8":"Hari Perempuan Internasional","4-7":"Hari Kesehatan Sedunia","4-21":"Hari Kartini","4-22":"Hari Bumi","5-2":"Hari Pendidikan Nasional","5-20":"Hari Kebangkitan Nasional","6-5":"Hari Lingkungan Hidup","7-23":"Hari Anak Nasional","8-14":"Hari Pramuka","9-17":"Hari Palang Merah Indonesia","10-1":"Hari Kesaktian Pancasila","10-2":"Hari Batik Nasional","10-5":"Hari TNI","10-22":"Hari Santri","10-28":"Hari Sumpah Pemuda","11-10":"Hari Pahlawan","11-12":"Hari Ayah Nasional","11-25":"Hari Guru Nasional","12-22":"Hari Ibu"};
+function hari(d){const k=`${d.getMonth()+1}-${d.getDate()}`,y=d.getFullYear(),out=[];
+  const l=LIBUR[y]?LIBUR[y][k]:TETAP[k];
+  if(l)out.push(["l",l]);if(CUTI[y]?.[k])out.push(["c","Cuti bersama "+CUTI[y][k]]);if(PERINGATAN[k])out.push(["p",PERINGATAN[k]]);return out}
+function drawHol(){
+  const y=view.getFullYear(),m=view.getMonth(),items=[];
+  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const d=new Date(y,m,i);
+    for(const [t,n] of hari(d))items.push(el("li",{className:t+(key(d)===key(sel)?" on":""),title:n},el("b",{textContent:i}),el("span",{textContent:n})))}
+  $("hol").replaceChildren(...(items.length?items:[el("li",{textContent:"Tidak ada hari libur bulan ini."})]));
+  const on=$("hol").querySelector(".on");$("hol").scrollTop=on?on.offsetTop-$("hol").offsetTop:0}
+
 /* ---------- kalender ---------- */
 let view=new Date(),sel=new Date(),events=store.get("events",{});view.setDate(1);
 function drawCal(){
@@ -188,9 +234,9 @@ function drawCal(){
   const cells=["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(x=>el("b",{textContent:x}));
   const first=view.getDay(),n=Math.ceil((first+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7)*7;
   for(let i=0;i<n;i++){const d=new Date(view.getFullYear(),view.getMonth(),1-first+i),k=key(d);
-    const c=[d.getMonth()!==view.getMonth()&&"out",d.getDay()===0&&"sun",k===key(new Date())&&"today",k===key(sel)&&"sel",events[k]?.length&&"ev",d.getDate()===d.getMonth()+1&&"twin"].filter(Boolean).join(" ");
-    cells.push(el("button",{textContent:d.getDate(),className:c,ariaLabel:long(d),onclick:()=>{sel=d;drawCal()}}))}
-  $("cal").replaceChildren(...cells);
+    const c=[d.getMonth()!==view.getMonth()&&"out",d.getDay()===0&&"sun",k===key(new Date())&&"today",k===key(sel)&&"sel",events[k]?.length&&"ev",d.getDate()===d.getMonth()+1&&"twin",hari(d).some(x=>x[0]==="l")&&"libur",hari(d).some(x=>x[0]==="c")&&"cuti",hari(d).some(x=>x[0]==="p")&&"peri"].filter(Boolean).join(" ");
+    cells.push(el("button",{textContent:d.getDate(),className:c,ariaLabel:long(d),title:hari(d).map(x=>x[1]).join(", "),onclick:()=>{sel=d;drawCal()}}))}
+  $("cal").replaceChildren(...cells);drawHol();
   $("dTitle").textContent=long(sel);$("dSub").textContent=sub(sel);
   const list=events[key(sel)]||[];
   $("events").replaceChildren(...(list.length?list.map((t,i)=>el("li",{},el("span",{textContent:t}),el("button",{className:"del",textContent:"✕",ariaLabel:"Hapus",onclick:()=>{list.splice(i,1);store.set("events",events);drawCal()}}))):[el("li",{textContent:"Belum ada agenda."})]));
@@ -429,7 +475,52 @@ function fit(){const plash=document.documentElement.classList.contains("is-plash
 /* Plash bisa menambahkan class setelah halaman selesai dimuat */
 new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 addEventListener("resize",fit);
-fillCities();loadDay();drawTasks();drawCal();drawAyat();fit();tick();drawTimer();weather();
+/* ---------- BMKG: peringatan dini resmi (RSS), dicocokkan dengan provinsi lokasi ---------- */
+const PROV={Boyolali:"Jawa Tengah",Jakarta:"DKI Jakarta",Denpasar:"Bali",Bandung:"Jawa Barat",Yogyakarta:"DI Yogyakarta",Surabaya:"Jawa Timur",Medan:"Sumatera Utara",Makassar:"Sulawesi Selatan"};
+const polos=x=>String(x).toLowerCase().replace(/daerah istimewa|daerah khusus( ibukota)?|\bdi\b|\bdki\b/g,"").replace(/\s+/g," ").trim();
+let bmkgFor="",bmkgTime=0;
+async function bmkg(){const at=loc[0];bmkgFor=at;bmkgTime=Date.now();
+  try{let prov=PROV[at];
+    if(!prov){const j=await(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${loc[1]}&longitude=${loc[2]}&localityLanguage=id`)).json();
+      prov=j.localityInfo?.administrative?.find(a=>a.adminLevel===4)?.name;if(!prov)throw 0}
+    const r=await fetch("https://www.bmkg.go.id/alerts/nowcast/id");if(!r.ok)throw 0;
+    const doc=new DOMParser().parseFromString(await r.text(),"text/xml");
+    const item=[...doc.querySelectorAll("item")].find(i=>polos(i.querySelector("title")?.textContent.split(" di ").pop())===polos(prov));
+    if(at!==loc[0])return;
+    const now=new Date();$("bmkgAt").textContent="Cek "+pad(now.getHours())+":"+pad(now.getMinutes());
+    $("bmkgText").textContent=item?item.querySelector("title").textContent:`Tidak ada peringatan aktif untuk ${prov}.`;
+    $("bmkgText").title=item?.querySelector("description")?.textContent||""
+  }catch{if(at!==loc[0])return;$("bmkgAt").textContent="";$("bmkgText").textContent="Data BMKG belum bisa diambil."}}
+setInterval(()=>{if(loc[0]!==bmkgFor||Date.now()-bmkgTime>6e5)bmkg()},5000);
+
+/* ---------- doa: satu slide per doa, doa panjang dipecah, berganti otomatis ---------- */
+let doas=store.get("doa",[]),di=0;
+function potong(t){const out=[];let cur="";for(const w of t.split(/(?<= )/)){if((cur+w).length>150&&cur){out.push(cur.trim());cur=""}cur+=w}if(cur.trim())out.push(cur.trim());return out}
+const slides=()=>doas.flatMap(potong);
+function drawDoa(){const a=slides();di=a.length?(di%a.length+a.length)%a.length:0;
+  $("doaText").textContent=a[di]||"Belum ada doa. Ketuk ＋ untuk mengisi.";$("doaNo").textContent=a.length?`${di+1} / ${a.length}`:""}
+function drawDoaList(){$("doaList").replaceChildren(...doas.map((t,i)=>el("li",{},el("span",{textContent:t,title:t}),el("button",{className:"del",textContent:"✕",ariaLabel:"Hapus doa",onclick:()=>{doas.splice(i,1);store.set("doa",doas);drawDoaList();drawDoa()}}))))}
+$("doaAdd").onclick=()=>{drawDoaList();$("doaBox").hidden=false;$("doaI").focus()};$("doaClose").onclick=()=>{$("doaBox").hidden=true};
+$("doaF").onsubmit=e=>{e.preventDefault();const t=$("doaI").value.trim();if(t){doas.push(t);store.set("doa",doas);$("doaI").value="";di=slides().length-potong(t).length;drawDoaList();drawDoa()}};
+let doaTimer;const putar=()=>{clearInterval(doaTimer);doaTimer=setInterval(()=>{di++;drawDoa()},12000)};
+$("doaPrev").onclick=()=>{di--;drawDoa();putar()};$("doaNext").onclick=()=>{di++;drawDoa();putar()};drawDoa();putar();
+
+/* ---------- sistem Mac: dibaca dari stats.js buatan monitor lokal ---------- */
+const lokal=location.protocol==="file:";
+function drawSys(){const v=window.BERANDA_STAT,body=$("sysBody");
+  if(!v||Date.now()/1000-v.t>30){$("sysHead").textContent="";
+    body.replaceChildren(el("div",{className:"off",textContent:lokal?"Monitor Mac belum jalan.":"Belum terhubung ke Mac. Pasang monitor lokal dulu."}));return}
+  const ram=v.ramUsed/v.ramTotal*100,warn=[v.disk<20&&"SSD menipis",ram>90&&"RAM penuh",v.batt!==null&&v.batt<20&&!v.ac&&"Baterai lemah",v.hot&&"Suhu tinggi"].filter(Boolean);
+  $("sysHead").textContent=warn.length?`${warn.length} anomali`:"0 anomali";$("sysHead").title=warn.join(", ");
+  const sel=(k,t,pct)=>el("div",{},el("small",{textContent:k}),el("b",{textContent:t}),...(pct===undefined?[]:[el("div",{className:"bar"},el("i",{style:`width:${Math.min(100,pct)}%`}))]));
+  body.replaceChildren(el("div",{className:"g"},sel("CPU",v.cpu+"%",v.cpu),sel("RAM",`${v.ramUsed.toFixed(1)} / ${Math.round(v.ramTotal)} GB`,ram),
+      sel("BATERAI"+(v.ac?" ⚡":""),v.batt===null?"–":`${v.batt}% · ${v.volt} V`,v.batt??0),sel("SISA SSD",v.disk+" GB"),
+      sel("SUHU BATERAI",v.temp===null?"–":v.temp+"°C"),sel("TERMAL",v.hot?"Panas":"Adem")),
+    el("div",{className:"top",textContent:`Top RAM: ${v.top} ${v.topGB} GB`}))}
+function bacaSys(){if(!lokal)return drawSys();const x=el("script",{src:"stats.js?"+Date.now()});x.onload=x.onerror=()=>{x.remove();drawSys()};document.head.append(x)}
+bacaSys();setInterval(bacaSys,5000);
+
+fillCities();loadDay();drawTasks();drawCal();drawAyat();fit();tick();bmkg();drawTimer();weather();
 setInterval(tick,1000);setInterval(drawTimer,250);setInterval(weather,9e5);detect();setInterval(detect,18e5);
 /* ---------- gerak di atas wallpaper: awan, kabut, riak air, bintang, hujan ---------- */
 (()=>{const c=$("fx"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
