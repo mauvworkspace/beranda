@@ -82,7 +82,7 @@ h3{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute
 .now{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
 #mini{font-size:38px;font-weight:300;font-variant-numeric:tabular-nums}#temp{font-size:26px;font-weight:300}
 #miniDate{font-size:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chips span{font-size:10px;padding:4px 8px;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-size:10px;padding:4px 8px;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
 #focusC{text-align:center}#phase{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--a);margin-top:6px}
 #timer{font-size:38px;font-weight:300;margin:0}
 #focusC .prog{height:2px;margin:4px 0 10px}#focusC .prog i{width:100%}
@@ -140,9 +140,14 @@ body.night #doaBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-f
 #doaText{font-size:11.5px;align-items:safe center}
 #day h3{display:none}#day{border-top:0;padding-top:0}#day input,#day form button{padding-top:3px;padding-bottom:3px;height:26px}#events:has(li:only-child:not(:has(button))){display:none}
 .col>#doa{height:112px}#todoC{position:relative}#todoC #count{position:absolute;top:10px;right:12px}#todoC form{margin-top:6px}#todoC input,#todoC form button{height:26px;padding-top:3px;padding-bottom:3px}#filters{margin-top:5px}#tasks li{padding:4px 0}#sysBody{margin-top:3px}#sysBody .g{gap:3px 10px}#sysBody .top{margin-top:4px}
-#miniDate{padding-bottom:6px}.chips{margin-top:6px}#bmkg{margin-top:6px;padding:6px 8px}#mini{font-size:34px}
+#miniDate{padding-bottom:6px}.chips{margin-top:0}#bmkg{margin-top:6px;padding:6px 8px}#mini{font-size:34px}
 #timer{font-size:32px}#phase{margin-top:2px}#focusC .prog{margin:2px 0 7px}.modes{margin-top:5px}#sesi{margin-top:3px}
 @media (max-width:760px){.side{position:static;width:auto;margin-bottom:10px}#doaBox{position:fixed;width:92%}}
+#bmkg{cursor:pointer}#bmkg:hover{box-shadow:inset 0 0 0 1px var(--a)}
+#bmkgBox{position:absolute;left:50%;top:50%;translate:-50% -50%;width:440px;z-index:7;text-align:left;backdrop-filter:blur(30px) brightness(1.15);-webkit-backdrop-filter:blur(30px) brightness(1.15)}
+body.night #bmkgBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-filter:blur(30px) brightness(.55)}
+#bmkgTitle{font-weight:700;font-size:14px;margin:10px 0 6px}#bmkgDesc{font-size:12px;line-height:1.55;max-height:220px;overflow:auto;white-space:pre-line;margin-bottom:12px}#bmkgBox>small{display:block;margin-top:8px}
+@media (max-width:760px){#bmkgBox{position:fixed;width:92%}}
 </style>
 </head>
 <body>
@@ -155,7 +160,7 @@ body.night #doaBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-f
   <div id="center"><svg id="arc"></svg><div id="clock"></div><div id="date"></div><div id="info"></div></div>
 
   <div class="col" id="leftCol">
-    <section class="card"><div id="place"></div><div class="now"><span id="mini"></span><span id="temp"></span></div><div id="miniDate"></div><div class="chips" id="chips"></div><div id="bmkg"><div><b>BMKG · PERINGATAN DINI</b><span id="bmkgAt"></span></div><p id="bmkgText">Memuat…</p></div></section>
+    <section class="card"><div class="chips" id="chips"></div><div id="bmkg" role="button" tabindex="0" title="Ketuk untuk detail"><div><b>BMKG · PERINGATAN DINI</b><span id="bmkgAt"></span></div><p id="bmkgText">Memuat…</p></div></section>
     <section class="card" id="focusC"><h3>🍅 Pomodoro</h3><div id="phase"></div><div id="timer"></div><div class="prog"><i id="tprog"></i></div>
       <div class="btns"><button id="startB"></button><button class="ghost" id="resetB">↺ Reset</button><button class="ghost" id="skipB">⏭ Lewati</button></div>
       <div class="btns modes" id="modes"><button data-m="25">Fokus 25</button><button data-m="5">Istirahat 5</button><button data-m="15">Panjang 15</button></div><small id="sesi"></small></section>
@@ -182,6 +187,8 @@ body.night #doaBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-f
   </div>
 
   <section class="card" id="doaBox" hidden><h3>🤲 Doa saya</h3><form id="doaF" style="display:block;margin:0"><textarea id="doaI" aria-label="Doa baru" placeholder="Tulis doa di sini…"></textarea><div class="btns"><button style="width:auto">Simpan doa</button><button type="button" class="ghost" id="doaClose">Tutup</button></div></form><ul id="doaList"></ul></section>
+
+  <section class="card" id="bmkgBox" hidden><h3>BMKG · Peringatan dini<small id="bmkgBoxAt"></small></h3><p id="bmkgTitle"></p><p id="bmkgDesc"></p><div class="btns"><button id="bmkgRefresh">↻ Perbarui</button><button class="ghost" id="bmkgClose">Tutup</button></div><small>Sumber: BMKG</small></section>
 
   <section class="card" id="jurnal" hidden><h3>📔 Jurnal hari ini</h3><textarea id="jText" aria-label="Jurnal hari ini" placeholder="Hari ini…"></textarea><div class="btns"><button id="jClose">Selesai</button></div></section>
 </main>
@@ -362,8 +369,6 @@ function tick(){
 
 /* ---------- kartu jam & cuaca ---------- */
 function drawNow(d){
-  $("place").textContent="📍 "+loc[0];$("mini").textContent=pad(d.getHours())+":"+pad(d.getMinutes());$("miniDate").textContent=long(d);
-  $("temp").textContent=wx?wx.temp+"°C":"–";
   $("chips").replaceChildren(...(wx?[`💧 ${wx.hum}%`,`💨 ${wx.wind} m/s`,`☁️ ${wx.text}`]:["Cuaca belum tersedia"]).map(t=>el("span",{textContent:t})))}
 
 /* ---------- hitung mundur sholat ---------- */
@@ -478,20 +483,27 @@ addEventListener("resize",fit);
 /* ---------- BMKG: peringatan dini resmi (RSS), dicocokkan dengan provinsi lokasi ---------- */
 const PROV={Boyolali:"Jawa Tengah",Jakarta:"DKI Jakarta",Denpasar:"Bali",Bandung:"Jawa Barat",Yogyakarta:"DI Yogyakarta",Surabaya:"Jawa Timur",Medan:"Sumatera Utara",Makassar:"Sulawesi Selatan"};
 const polos=x=>String(x).toLowerCase().replace(/daerah istimewa|daerah khusus( ibukota)?|\bdi\b|\bdki\b/g,"").replace(/\s+/g," ").trim();
-let bmkgFor="",bmkgTime=0;
+let bmkgFor="",bmkgTime=0,bmkgDetail="Memuat…";
+function drawBmkgBox(){$("bmkgTitle").textContent=$("bmkgText").textContent;$("bmkgDesc").textContent=bmkgDetail;$("bmkgBoxAt").textContent=$("bmkgAt").textContent}
 async function bmkg(){const at=loc[0];bmkgFor=at;bmkgTime=Date.now();
   try{let prov=PROV[at];
     if(!prov){const j=await(await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${loc[1]}&longitude=${loc[2]}&localityLanguage=id`)).json();
       prov=j.localityInfo?.administrative?.find(a=>a.adminLevel===4)?.name;if(!prov)throw 0}
-    const r=await fetch("https://www.bmkg.go.id/alerts/nowcast/id");if(!r.ok)throw 0;
+    const r=await fetch("https://www.bmkg.go.id/alerts/nowcast/id",{cache:"no-store"});if(!r.ok)throw 0;
     const doc=new DOMParser().parseFromString(await r.text(),"text/xml");
     const item=[...doc.querySelectorAll("item")].find(i=>polos(i.querySelector("title")?.textContent.split(" di ").pop())===polos(prov));
     if(at!==loc[0])return;
     const now=new Date();$("bmkgAt").textContent="Cek "+pad(now.getHours())+":"+pad(now.getMinutes());
     $("bmkgText").textContent=item?item.querySelector("title").textContent:`Tidak ada peringatan aktif untuk ${prov}.`;
-    $("bmkgText").title=item?.querySelector("description")?.textContent||""
-  }catch{if(at!==loc[0])return;$("bmkgAt").textContent="";$("bmkgText").textContent="Data BMKG belum bisa diambil."}}
-setInterval(()=>{if(loc[0]!==bmkgFor||Date.now()-bmkgTime>6e5)bmkg()},5000);
+    $("bmkgText").title="";
+    bmkgDetail=item?item.querySelector("description")?.textContent.trim()||"Tidak ada rincian.":`Pantau terus, data diperbarui otomatis tiap 5 menit.`;drawBmkgBox()
+  }catch{if(at!==loc[0])return;$("bmkgAt").textContent="";$("bmkgText").textContent="Data BMKG belum bisa diambil.";bmkgDetail="Periksa koneksi internet, lalu ketuk Perbarui.";drawBmkgBox()}}
+setInterval(()=>{if(loc[0]!==bmkgFor||Date.now()-bmkgTime>3e5)bmkg()},5000);
+const bukaBmkg=()=>{drawBmkgBox();$("bmkgBox").hidden=false;bmkg()};
+$("bmkg").onclick=bukaBmkg;$("bmkg").onkeydown=e=>{if(e.key==="Enter")bukaBmkg()};
+$("bmkgClose").onclick=()=>{$("bmkgBox").hidden=true};
+$("bmkgRefresh").onclick=()=>{$("bmkgBoxAt").textContent="Memuat…";bmkg()};
+addEventListener("online",bmkg);document.addEventListener("visibilitychange",()=>{if(!document.hidden)bmkg()});
 
 /* ---------- doa: satu slide per doa, doa panjang dipecah, berganti otomatis ---------- */
 let doas=store.get("doa",[]),di=0;
