@@ -25,16 +25,13 @@ input,select,textarea{font:13px inherit;font-family:inherit;color:var(--ink);bac
 input::placeholder{color:var(--mute)}
 form{display:flex;gap:8px;position:absolute;left:14px;right:14px;bottom:14px}form input{flex:1;min-width:0}
 ul{list-style:none;overflow:auto}
-#todoC{left:22px;top:22px;width:250px;height:340px}
 .prog{height:4px;border-radius:9px;background:var(--line);margin:10px 0 4px}.prog i{display:block;height:100%;width:0;background:var(--a);border-radius:9px;transition:width .4s}
 #tasks{height:225px}#tasks li{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;align-items:center}
 #tasks li span{flex:1;cursor:pointer;overflow-wrap:anywhere}#tasks li.ok span{text-decoration:line-through;color:var(--mute)}
 .dot{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--a);background:none;padding:0;color:var(--on);font-size:11px;line-height:1}
 .ok>.dot,.dot.ok{background:var(--a)}
 .del{background:none;color:var(--mute);padding:0 2px;opacity:0}li:hover .del,.del:focus{opacity:1}
-#noteC{left:22px;top:374px;bottom:22px;width:250px}
 #note{position:absolute;inset:42px 14px 14px;width:calc(100% - 28px);border:0;border-radius:0;resize:none;line-height:24px;padding:0 2px;background:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px);background-attachment:local}
-#calC{right:22px;top:104px;bottom:22px;width:254px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;margin-top:10px;row-gap:3px}
 .cal b{font-size:10px;color:var(--mute)}.cal button{background:none;color:var(--ink);font-weight:500;width:27px;height:25px;padding:0;margin:auto;position:relative}
 .cal .out{opacity:.35}.cal .sun{color:#d4483b}.cal .today{background:var(--a);color:var(--on)}.cal .sel{box-shadow:0 0 0 2px var(--a)}
@@ -66,14 +63,59 @@ ul{list-style:none;overflow:auto}
 #bgImg{animation:drift 40s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#bgImg{animation:none}}
 /* Plash: sisakan ruang untuk menu bar dan Dock */
-#focusC button{white-space:nowrap}#focusC #startB,#focusC #startB~button{padding:4px 9px;font-size:12px}
 body.night #center{filter:drop-shadow(0 1px 3px #0b1636cc)}
-#city{flex:1.7!important;text-overflow:ellipsis}
+#city{flex:1.15!important;text-overflow:ellipsis}
 #info{display:flex;gap:11px;padding:9px 17px;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #info span+span::before{content:"•";margin-right:11px;opacity:.6}
 #notch{width:264px;padding:9px 16px 11px}#notch.soon b{color:#ffb020}
 #nLeft,#info{font-variant-numeric:tabular-nums}
 #clock{top:188px}#date{top:288px}#info{top:368px}
+
+/* ---------- bubble minimalis: kaca gelap ---------- */
+.card{position:relative;color:var(--ink);border-radius:18px;padding:12px}
+.col{position:absolute;top:14px;bottom:14px;width:232px;display:flex;flex-direction:column;gap:10px}#leftCol{left:14px}#rightCol{right:14px}
+h3{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.card button.ghost{box-shadow:inset 0 0 0 1px var(--line)}
+.card form{position:static;display:flex;gap:6px;margin-top:8px}.card form button{flex:none;width:30px;padding:0;border-radius:9px;font-size:15px}
+.card input{font-size:12px;padding:6px 9px}
+#place{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+#mini{font-size:38px;font-weight:300;font-variant-numeric:tabular-nums}#temp{font-size:26px;font-weight:300}
+#miniDate{font-size:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chips span{font-size:10px;padding:4px 8px;border-radius:99px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+#focusC{text-align:center}#phase{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--a);margin-top:6px}
+#timer{font-size:38px;font-weight:300;margin:0}
+#focusC .prog{height:2px;margin:4px 0 10px}#focusC .prog i{width:100%}
+.btns{display:flex;gap:6px;justify-content:center}.btns button{padding:6px 10px!important;font-size:11px!important;border-radius:9px;white-space:nowrap}
+.modes{margin-top:7px}.modes button{background:var(--glass);color:var(--ink);font-weight:500;padding:4px 8px!important;font-size:10px!important;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+.modes button.on{color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+#sesi{display:block;margin-top:6px;font-size:10px}
+#jurnalC{display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;text-align:left;border-radius:14px}
+#jurnalC b{display:block;font-size:12px}#jurnalC small{font-size:10px}#jurnalC i{margin-left:auto;font-style:normal;color:var(--mute)}
+#noteC{flex:1;min-height:90px;display:flex;flex-direction:column;gap:8px}
+#note{position:static;inset:auto;flex:1;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:18px;font-size:12px;background:var(--glass)}
+#set{position:relative;right:auto;top:auto;width:auto;padding:7px}
+#calC .nav button{background:var(--glass);border-radius:7px;font-size:13px;padding:1px 8px;margin-left:4px}
+#month{display:block;font-size:12px;font-weight:700;margin-top:8px}
+.cal{margin-top:6px;font-size:11px;row-gap:1px}.cal b{font-size:9px;text-transform:uppercase}.cal button{width:25px;height:21px;border-radius:6px;font-size:11px}
+.cal .sun{color:var(--ink)}
+#day{margin-top:8px;padding-top:8px}#day b{display:none}#dSub,#twin{display:none}#events{max-height:38px;font-size:11px;color:var(--mute)}
+#todoC{flex:1;min-height:170px;display:flex;flex-direction:column}
+#filters{display:flex;gap:5px;margin-top:8px}#filters button{background:var(--glass);color:var(--ink);font-weight:500;font-size:10px;padding:3px 10px;box-shadow:inset 0 0 0 1px var(--line)}#filters button.on{color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+#tasks{flex:1;height:auto;min-height:0;margin-top:4px}#tasks li{padding:6px 0;font-size:12px}#tasks li.none{justify-content:center;color:var(--mute);border:0;padding-top:12px}
+#count{font-size:10px}
+#center{left:260px;right:260px;bottom:0}
+#bottom{position:absolute;left:260px;right:260px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#ayat{text-align:center;color:#fff;text-shadow:0 1px 4px #000c,0 0 14px #000a;max-width:520px;background:none;border-radius:12px;padding:0 10px;font-weight:400}
+#ayat .ar{display:block;font-size:19px;line-height:1.7;font-family:"Geeza Pro","Amiri",serif}
+#ayat .id{display:block;font-size:11.5px;font-style:italic;line-height:1.45}#ayat .ref{display:block;font-size:10px;color:#ffc96b;margin-top:3px;font-weight:700}
+#rows{position:static;height:auto;display:flex;gap:10px;justify-content:center}
+.row{flex:none;width:226px;padding:10px 12px}#prayC{flex:none;padding:10px 12px}
+.five{margin-top:10px;gap:4px 0}.five .dot{width:20px;height:20px;font-size:11px}.glasses{margin-top:10px}.glass{height:32px}
+#jurnal{position:absolute;left:50%;top:50%;translate:-50% -50%;width:420px;z-index:5;backdrop-filter:blur(30px) brightness(1.15);-webkit-backdrop-filter:blur(30px) brightness(1.15)}
+body.night #jurnal{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-filter:blur(30px) brightness(.55)}
+#jurnal textarea{display:block;width:100%;height:190px;margin:10px 0;resize:none}
+@media (max-width:760px){.col,#bottom{position:static;width:auto}.col{margin-bottom:10px}#rows{flex-direction:column;width:100%}.row{width:auto;height:auto}#jurnal{position:fixed;width:92%}#noteC{height:220px}#todoC{height:300px}#calC{height:auto}}
 </style>
 </head>
 <body>
@@ -83,23 +125,36 @@ body.night #center{filter:drop-shadow(0 1px 3px #0b1636cc)}
 <main id="stage">
   <div id="notch"><span id="nName"></span><b id="nLeft"></b></div>
 
-  <section class="card" id="todoC"><h2><span id="greet"></span><small id="count"></small></h2><div class="prog"><i id="prog"></i></div>
-    <ul id="tasks"></ul><form id="taskF"><input id="taskI" placeholder="Tambah tugas" aria-label="Tugas baru"><button>Tambah</button></form></section>
-  <section class="card" id="noteC"><h2>Catatan</h2><textarea id="note" aria-label="Catatan" spellcheck="false" placeholder="Tulis di sini…"></textarea></section>
-
   <div id="center"><svg id="arc"></svg><div id="clock"></div><div id="date"></div><div id="info"></div></div>
 
-  <div class="card" id="set"><select id="city" aria-label="Lokasi"></select><select id="look" aria-label="Suasana"><option value="">Otomatis</option><option value="day">Siang</option><option value="dusk">Sore</option><option value="night">Malam</option></select></div>
-  <section class="card" id="calC"><h2><span id="month"></span><span class="nav"><button id="prev" aria-label="Bulan sebelumnya">‹</button><button id="home" aria-label="Hari ini">•</button><button id="next" aria-label="Bulan berikutnya">›</button></span></h2>
-    <div class="cal" id="cal"></div><div id="day"><b id="dTitle"></b><div class="mute" id="dSub"></div><ul id="events"></ul><div id="twin" class="mute"></div></div>
-    <form id="evF"><input id="evI" placeholder="14.00 Rapat" aria-label="Agenda baru"><button>Tambah</button></form></section>
-
-  <div id="rows">
-  <section class="card row" id="prayC"><h2>Sholat hari ini<small id="pCount"></small></h2><div class="five" id="pray"></div></section>
-  <section class="card row" id="waterC"><h2>Minum air<small id="wCount"></small></h2><div class="glasses" id="water"></div></section>
-  <section class="card row" id="focusC"><h2>Fokus<small><button class="ghost" id="mode" style="padding:2px 8px"></button></small></h2><div id="timer"></div><button id="startB">Mulai</button> <button class="ghost" id="resetB">Ulang</button></section>
+  <div class="col" id="leftCol">
+    <section class="card"><div id="place"></div><div class="now"><span id="mini"></span><span id="temp"></span></div><div id="miniDate"></div><div class="chips" id="chips"></div></section>
+    <section class="card" id="focusC"><h3>🍅 Pomodoro</h3><div id="phase"></div><div id="timer"></div><div class="prog"><i id="tprog"></i></div>
+      <div class="btns"><button id="startB"></button><button class="ghost" id="resetB">↺ Reset</button><button class="ghost" id="skipB">⏭ Lewati</button></div>
+      <div class="btns modes" id="modes"><button data-m="25">Fokus 25</button><button data-m="5">Istirahat 5</button><button data-m="15">Panjang 15</button></div><small id="sesi"></small></section>
+    <button class="card" id="jurnalC"><span>📔</span><span><b>Jurnal Hari Ini</b><small id="jState"></small></span><i>›</i></button>
+    <section class="card" id="noteC"><h3>📌 Catatan kecil</h3><textarea id="note" aria-label="Catatan" spellcheck="false" placeholder="Ketik catatan cepat di sini…"></textarea></section>
   </div>
+
+  <div class="col" id="rightCol">
+    <div class="card" id="set"><select id="city" aria-label="Lokasi"></select><select id="look" aria-label="Suasana"><option value="">Otomatis</option><option value="day">Siang</option><option value="dusk">Sore</option><option value="night">Malam</option></select></div>
+    <section class="card" id="calC"><h3>🗓️ Kalender</h3><h2><span id="month"></span><span class="nav"><button id="prev" aria-label="Bulan sebelumnya">‹</button><button id="home" aria-label="Hari ini">•</button><button id="next" aria-label="Bulan berikutnya">›</button></span></h2>
+      <div class="cal" id="cal"></div><div id="day"><b id="dTitle"></b><div id="dSub"></div><h3>Agenda</h3><form id="evF"><input id="evI" placeholder="Tambah agenda…" aria-label="Agenda baru"><button>+</button></form><ul id="events"></ul><div id="twin"></div></div></section>
+    <section class="card" id="todoC"><h3>✅ To-do</h3><form id="taskF"><input id="taskI" placeholder="Tambah tugas…" aria-label="Tugas baru"><button>+</button></form>
+      <div id="filters"><button class="on" data-f="all">Semua</button><button data-f="open">Belum</button><button data-f="done">Selesai</button></div><ul id="tasks"></ul><small id="count"></small></section>
+  </div>
+
+  <div id="bottom">
+    <button id="ayat" title="Ketuk untuk ayat lain"><span class="ar" dir="rtl" lang="ar"></span><span class="id"></span><span class="ref"></span></button>
+    <div id="rows">
+      <section class="card row" id="prayC"><h3>🕌 Sholat hari ini<small id="pCount"></small></h3><div class="five" id="pray"></div></section>
+      <section class="card row" id="waterC"><h3>💧 Minum air<small id="wCount"></small></h3><div class="glasses" id="water"></div></section>
+    </div>
+  </div>
+
+  <section class="card" id="jurnal" hidden><h3>📔 Jurnal hari ini</h3><textarea id="jText" aria-label="Jurnal hari ini" placeholder="Hari ini…"></textarea><div class="btns"><button id="jClose">Selesai</button></div></section>
 </main>
+
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("beranda."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("beranda."+k,JSON.stringify(v))}catch{}}};
@@ -114,12 +169,15 @@ const sub=d=>`${pasaran(d)} · ${hijri(d)}`;
 
 /* ---------- tugas, catatan ---------- */
 let tasks=store.get("tasks",[{t:"Rencanakan hari ini",d:false},{t:"Balas pesan penting",d:false},{t:"Rapikan meja kerja",d:false}]);
+let filter="all";
 function drawTasks(){
-  $("tasks").replaceChildren(...tasks.map((x,i)=>el("li",{className:x.d?"ok":""},
+  const rows=tasks.map((x,i)=>({x,i})).filter(({x})=>filter==="all"||(filter==="done")===!!x.d).map(({x,i})=>el("li",{className:x.d?"ok":""},
     el("button",{className:"dot",textContent:x.d?"✓":"",ariaLabel:"Selesai: "+x.t,onclick:()=>{x.d=!x.d;drawTasks()}}),
     el("span",{textContent:x.t,onclick:()=>{x.d=!x.d;drawTasks()}}),
-    el("button",{className:"del",textContent:"✕",ariaLabel:"Hapus",onclick:()=>{tasks.splice(i,1);drawTasks()}}))));
-  const n=tasks.filter(x=>x.d).length;$("count").textContent=`${n}/${tasks.length}`;$("prog").style.width=(tasks.length?n/tasks.length*100:0)+"%";store.set("tasks",tasks)}
+    el("button",{className:"del",textContent:"✕",ariaLabel:"Hapus",onclick:()=>{tasks.splice(i,1);drawTasks()}})));
+  $("tasks").replaceChildren(...(rows.length?rows:[el("li",{className:"none",textContent:"Tidak ada tugas 🌿"})]));
+  $("count").textContent=`${tasks.filter(x=>x.d).length} dari ${tasks.length} selesai`;store.set("tasks",tasks)}
+$("filters").onclick=e=>{const f=e.target.dataset.f;if(!f)return;filter=f;[...$("filters").children].forEach(b=>b.classList.toggle("on",b===e.target));drawTasks()};
 $("taskF").onsubmit=e=>{e.preventDefault();const t=$("taskI").value.trim();if(t){tasks.push({t,d:false});$("taskI").value="";drawTasks()}};
 $("note").value=store.get("note","");$("note").oninput=e=>store.set("note",e.target.value);
 
@@ -127,8 +185,8 @@ $("note").value=store.get("note","");$("note").oninput=e=>store.set("note",e.tar
 let view=new Date(),sel=new Date(),events=store.get("events",{});view.setDate(1);
 function drawCal(){
   $("month").textContent=BULAN[view.getMonth()]+" "+view.getFullYear();
-  const cells=["Sn","Sl","Rb","Km","Jm","Sb","Ah"].map(x=>el("b",{textContent:x}));
-  const first=(view.getDay()+6)%7,n=Math.ceil((first+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7)*7;
+  const cells=["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(x=>el("b",{textContent:x}));
+  const first=view.getDay(),n=Math.ceil((first+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7)*7;
   for(let i=0;i<n;i++){const d=new Date(view.getFullYear(),view.getMonth(),1-first+i),k=key(d);
     const c=[d.getMonth()!==view.getMonth()&&"out",d.getDay()===0&&"sun",k===key(new Date())&&"today",k===key(sel)&&"sel",events[k]?.length&&"ev",d.getDate()===d.getMonth()+1&&"twin"].filter(Boolean).join(" ");
     cells.push(el("button",{textContent:d.getDate(),className:c,ariaLabel:long(d),onclick:()=>{sel=d;drawCal()}}))}
@@ -145,20 +203,41 @@ $("evF").onsubmit=e=>{e.preventDefault();const t=$("evI").value.trim();if(t){(ev
 
 /* ---------- sholat & air (reset tiap hari) ---------- */
 const NAMES=["Subuh","Dzuhur","Ashar","Maghrib","Isya"];let today,daily;
-function loadDay(){today=key(new Date());daily=store.get("day."+today,{p:[0,0,0,0,0],w:0});drawDaily()}
+function loadDay(){today=key(new Date());daily=store.get("day."+today,{p:[0,0,0,0,0],w:0});drawDaily();drawJurnal()}
 function drawDaily(){
   $("pray").replaceChildren(...NAMES.map((n,i)=>el("div",{},el("button",{className:"dot"+(daily.p[i]?" ok":""),textContent:daily.p[i]?"✓":"",ariaLabel:n,onclick:()=>{daily.p[i]^=1;drawDaily()}})),),...NAMES.map(n=>el("span",{textContent:n})));
   $("pCount").textContent=daily.p.filter(Boolean).length+"/5";
   $("water").replaceChildren(...Array.from({length:8},(_,i)=>el("button",{className:"glass"+(i<daily.w?" ok":""),ariaLabel:"Gelas "+(i+1),onclick:()=>{daily.w=daily.w===i+1?i:i+1;drawDaily()}})));
   $("wCount").textContent=daily.w+"/8 gelas";store.set("day."+today,daily)}
 
-/* ---------- fokus ---------- */
+/* ---------- pomodoro ---------- */
 let mins=25,left=1500,end=0,ac;
-function drawTimer(){if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;beep()}}
-  $("timer").textContent=pad(left/60|0)+"."+pad(left%60);$("startB").textContent=end?"Jeda":"Mulai";$("mode").textContent="Ganti "+(mins===25?5:25)+" mnt"}
+function drawTimer(){if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;beep();finish()}}
+  $("timer").textContent=pad(left/60|0)+":"+pad(left%60);$("startB").textContent=end?"⏸ Jeda":"▶ Mulai";
+  $("phase").textContent=mins===25?"FOKUS":"ISTIRAHAT";$("tprog").style.width=left/(mins*60)*100+"%";$("sesi").textContent="Sesi hari ini: "+(daily?.s||0);
+  [...$("modes").children].forEach(b=>b.classList.toggle("on",+b.dataset.m===mins))}
+function setMode(m){mins=m;end=0;left=m*60;drawTimer()}
+function finish(){if(mins===25){daily.s=(daily.s||0)+1;store.set("day."+today,daily);setMode(daily.s%4?5:15)}else setMode(25)}
 function beep(){if(!ac)return;[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}
 $("startB").onclick=()=>{ac??=new AudioContext();if(end){drawTimer();end=0}else{if(!left)left=mins*60;end=Date.now()+left*1000}drawTimer()};
-$("resetB").onclick=()=>{end=0;left=mins*60;drawTimer()};$("mode").onclick=()=>{mins=mins===25?5:25;$("resetB").onclick()};
+$("resetB").onclick=()=>setMode(mins);$("skipB").onclick=()=>setMode(mins===25?5:25);
+$("modes").onclick=e=>{const m=+e.target.dataset.m;if(m)setMode(m)};
+
+/* ---------- jurnal (disimpan per tanggal) ---------- */
+function drawJurnal(){$("jState").textContent=store.get("jurnal."+today,"").trim()?"✓ Sudah diisi hari ini":"Belum diisi"}
+$("jurnalC").onclick=()=>{$("jText").value=store.get("jurnal."+today,"");$("jurnal").hidden=false;$("jText").focus()};
+$("jText").oninput=e=>{store.set("jurnal."+today,e.target.value);drawJurnal()};$("jClose").onclick=()=>{$("jurnal").hidden=true};
+
+/* ---------- ayat, ganti tiap hari atau diketuk ---------- */
+const AYAT=[["رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ","Ya Tuhan kami, anugerahkanlah kepada kami, dari pasangan dan keturunan kami, penyejuk mata.","QS. Al-Furqan: 74"],
+ ["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا","Maka sesungguhnya bersama kesulitan ada kemudahan.","QS. Asy-Syarh: 5"],
+ ["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.","QS. Ar-Ra'd: 28"],
+ ["لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","Allah tidak membebani seseorang melainkan sesuai kesanggupannya.","QS. Al-Baqarah: 286"],
+ ["لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ","Jika kamu bersyukur, pasti Aku akan menambah (nikmat) kepadamu.","QS. Ibrahim: 7"],
+ ["وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","Siapa yang bertawakal kepada Allah, Allah akan mencukupinya.","QS. At-Talaq: 3"]];
+let ai=Math.floor(Date.now()/864e5)%AYAT.length;
+function drawAyat(){const [a,t,r]=AYAT[ai],b=$("ayat").children;b[0].textContent=a;b[1].textContent=`"${t}"`;b[2].textContent=r}
+$("ayat").onclick=()=>{ai=(ai+1)%AYAT.length;drawAyat()};
 
 /* ---------- jadwal sholat (hitungan astronomi, sudut Kemenag, ihtiyat 2 mnt) ---------- */
 const R=Math.PI/180,tz=-new Date().getTimezoneOffset()/60;
@@ -180,8 +259,8 @@ $("city").onchange=e=>{const v=e.target.value;auto=v==="geo";store.set("auto2",a
 
 /* ---------- cuaca (Open-Meteo, gratis untuk pemakaian pribadi) ---------- */
 let wx=null;
-async function weather(){const at=loc[0];wx=null;try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc[1]}&longitude=${loc[2]}&current=temperature_2m,weather_code,cloud_cover`);if(!r.ok)throw 0;const c=(await r.json()).current;if(at!==loc[0])return;
-  const k=c.weather_code;wx={temp:Math.round(c.temperature_2m),rain:k>=51,cloud:c.cloud_cover,text:k>=95?"Badai petir":k>=61?"Hujan":k>=51?"Gerimis":k===45||k===48?"Berkabut":k===3?"Berawan":k>=1?"Cerah berawan":"Cerah"}}catch{}tick()}
+async function weather(){const at=loc[0];wx=null;try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc[1]}&longitude=${loc[2]}&current=temperature_2m,weather_code,cloud_cover,relative_humidity_2m,wind_speed_10m&wind_speed_unit=ms`);if(!r.ok)throw 0;const c=(await r.json()).current;if(at!==loc[0])return;
+  const k=c.weather_code;wx={temp:Math.round(c.temperature_2m),hum:Math.round(c.relative_humidity_2m),wind:c.wind_speed_10m,rain:k>=51,cloud:c.cloud_cover,text:k>=95?"Badai petir":k>=61?"Hujan":k>=51?"Gerimis":k===45||k===48?"Berkabut":k===3?"Berawan":k>=1?"Cerah berawan":"Cerah"}}catch{}tick()}
 
 /* ---------- wallpaper dari folder media/ (video > foto > gambar kode) ---------- */
 let mediaKey="";
@@ -231,9 +310,15 @@ function tick(){
   const min=Math.max(1,Math.ceil((t-h)*60)),sisa=(min>=60?(min/60|0)+" jam ":"")+(min%60)+" menit lagi";
   $("clock").textContent=hm(Math.floor(h*60)/60);
   $("date").replaceChildren(long(d),el("small",{textContent:sub(d)}));
-  $("greet").textContent="Selamat "+(h<4?"malam":h<11?"pagi":h<15?"siang":h<18.5?"sore":"malam");
+  drawNow(d);
   drawSholat(d,h);
   media(h);theme();arc(h);fitClock()}
+
+/* ---------- kartu jam & cuaca ---------- */
+function drawNow(d){
+  $("place").textContent="📍 "+loc[0];$("mini").textContent=pad(d.getHours())+":"+pad(d.getMinutes());$("miniDate").textContent=long(d);
+  $("temp").textContent=wx?wx.temp+"°C":"–";
+  $("chips").replaceChildren(...(wx?[`💧 ${wx.hum}%`,`💨 ${wx.wind} m/s`,`☁️ ${wx.text}`]:["Cuaca belum tersedia"]).map(t=>el("span",{textContent:t})))}
 
 /* ---------- hitung mundur sholat ---------- */
 const mnt=t=>Math.round(t*60)/60, hms=x=>{const n=Math.max(0,Math.ceil(x*3600-1e-6));return `${pad(n/3600|0)}:${pad(n/60%60|0)}:${pad(n%60)}`};
@@ -300,7 +385,7 @@ function theme(){
       "--a":W===null?`hsl(${H} 75% 78%)`:`hsl(${W} 90% 74%)`,"--on":`hsl(${H} 50% 14%)`}
     :{"--ink":`hsl(${H} 45% 19%)`,"--mute":`hsl(${H} 45% 19% / .62)`,"--glass":`hsl(${H} 85% 95% / .28)`,"--line":`hsl(${H} 45% 22% / .13)`,
       "--a":`hsl(${H} 58% 40%)`,"--on":"#fff"};
-  for(const [n,c] of Object.entries(v))document.body.style.setProperty(n,c)}
+    for(const [n,c] of Object.entries(v))document.body.style.setProperty(n,c)}
 $("bgImg").addEventListener("load",theme);$("bgVid").addEventListener("loadeddata",theme);
 
 /* ---------- wallpaper: digambar dengan kode ---------- */
@@ -344,7 +429,7 @@ function fit(){const plash=document.documentElement.classList.contains("is-plash
 /* Plash bisa menambahkan class setelah halaman selesai dimuat */
 new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 addEventListener("resize",fit);
-fillCities();loadDay();drawTasks();drawCal();fit();tick();drawTimer();weather();
+fillCities();loadDay();drawTasks();drawCal();drawAyat();fit();tick();drawTimer();weather();
 setInterval(tick,1000);setInterval(drawTimer,250);setInterval(weather,9e5);detect();setInterval(detect,18e5);
 /* ---------- gerak di atas wallpaper: awan, kabut, riak air, bintang, hujan ---------- */
 (()=>{const c=$("fx"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
