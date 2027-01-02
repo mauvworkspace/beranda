@@ -148,6 +148,10 @@ body.night #doaBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-f
 body.night #bmkgBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-filter:blur(30px) brightness(.55)}
 #bmkgTitle{font-weight:700;font-size:14px;margin:10px 0 6px}#bmkgDesc{font-size:12px;line-height:1.55;max-height:220px;overflow:auto;white-space:pre-line;margin-bottom:12px}#bmkgBox>small{display:block;margin-top:8px}
 @media (max-width:760px){#bmkgBox{position:fixed;width:92%}}
+#hematB{background:var(--glass);color:var(--ink);font-size:9px;font-weight:600;padding:1px 7px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);text-transform:none;letter-spacing:0;margin-left:auto;margin-right:6px}
+html.hemat #fx{display:none}html.hemat #bgImg{animation:none}
+html.hemat .card,html.hemat #info{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none}
+html.hemat #jurnal,html.hemat #doaBox,html.hemat #bmkgBox{background:#eef5fcf5}html.hemat body.night #jurnal,html.hemat body.night #doaBox,html.hemat body.night #bmkgBox{background:#132241f5}
 </style>
 </head>
 <body>
@@ -166,7 +170,7 @@ body.night #bmkgBox{backdrop-filter:blur(30px) brightness(.55);-webkit-backdrop-
       <div class="btns modes" id="modes"><button data-m="25">Fokus 25</button><button data-m="5">Istirahat 5</button><button data-m="15">Panjang 15</button></div><small id="sesi"></small></section>
     <button class="card" id="jurnalC"><span>📔</span><span><b>Jurnal Hari Ini</b><small id="jState"></small></span><i>›</i></button>
     <section class="card" id="noteC"><h3>📌 Catatan kecil</h3><textarea id="note" aria-label="Catatan" spellcheck="false" placeholder="Ketik catatan cepat di sini…"></textarea></section>
-  <section class="card side" id="sys"><h3>🖥️ Sistem<small id="sysHead"></small></h3><div id="sysBody"></div></section>
+  <section class="card side" id="sys"><h3>🖥️ Sistem<button id="hematB" title="Mode hemat baterai"></button><small id="sysHead"></small></h3><div id="sysBody"></div></section>
   </div>
 
   <div class="col" id="rightCol">
@@ -476,7 +480,8 @@ function scene(ms){
     g.fillRect(px-1,b-h*.3,2,h*.3);g.globalAlpha=.22;g.beginPath();g.moveTo(px-7,b);g.lineTo(px+7,b);g.lineTo(px,b+h*.8);g.fill();g.globalAlpha=1}
   if(wx?.rain){g.strokeStyle="#dcebff77";g.beginPath();for(let i=0;i<250;i++){const x=rand()*W,y=(rand()*H+t*700)%H;g.moveTo(x,y);g.lineTo(x-3,y+14)}g.stroke()}
 }
-let lastFrame=0;(function loop(ms=0){if(!lastFrame||($("bgImg").hidden&&$("bgVid").hidden&&ms-lastFrame>40)){scene(ms);lastFrame=ms}requestAnimationFrame(loop)})();
+let lastFrame=0;(function loop(ms=0){if(!lastFrame||($("bgImg").hidden&&$("bgVid").hidden&&ms-lastFrame>40)){scene(ms);lastFrame=ms}
+  if(document.documentElement.classList.contains("hemat"))setTimeout(()=>loop(performance.now()),2000);else requestAnimationFrame(loop)})();
 
 /* ---------- skala layar ---------- */
 function fit(){const plash=document.documentElement.classList.contains("is-plash-app");
@@ -526,7 +531,13 @@ $("doaPrev").onclick=()=>{di--;drawDoa();putar()};$("doaNext").onclick=()=>{di++
 
 /* ---------- sistem Mac: dibaca dari stats.js buatan monitor lokal ---------- */
 const lokal=location.protocol==="file:";
-function drawSys(){const v=window.BERANDA_STAT,body=$("sysBody");
+let hemat=store.get("hemat","auto");
+function cekHemat(){const v=window.BERANDA_STAT,baterai=!!v&&Date.now()/1000-v.t<=30&&v.ac===false;
+  const on=location.search.includes("hemat")||hemat==="on"||(hemat==="auto"&&baterai);
+  document.documentElement.classList.toggle("hemat",on);const vid=$("bgVid");if(!vid.hidden)on?vid.pause():vid.play().catch(()=>{});
+  $("hematB").textContent="🍃 "+(hemat==="auto"?"Otomatis"+(on?" · aktif":""):hemat==="on"?"Hemat: nyala":"Hemat: mati")}
+$("hematB").onclick=()=>{hemat={auto:"on",on:"off",off:"auto"}[hemat];store.set("hemat",hemat);cekHemat()};
+function drawSys(){cekHemat();const v=window.BERANDA_STAT,body=$("sysBody");
   if(!v||Date.now()/1000-v.t>30){$("sysHead").textContent="";
     body.replaceChildren(el("div",{className:"off",textContent:lokal?"Monitor Mac belum jalan.":"Belum terhubung ke Mac. Pasang monitor lokal dulu."}));return}
   const ram=v.ramUsed/v.ramTotal*100,warn=[v.disk<20&&"SSD menipis",ram>90&&"RAM penuh",v.batt!==null&&v.batt<20&&!v.ac&&"Baterai lemah",v.hot&&"Suhu tinggi"].filter(Boolean);
@@ -547,7 +558,7 @@ setInterval(tick,1000);setInterval(drawTimer,250);setInterval(weather,9e5);detec
   const clouds=R(7),mist=R(6),ripple=R(90),stars=R(70),rain=R(260),leaf=R(14);let last=0;
   const wet=()=>wx?.rain||location.search.includes("hujan");
   const puff=(px,py,r,sy,col)=>{x.save();x.translate(px,py);x.scale(1,sy);const g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,col);g.addColorStop(1,"#ffffff00");x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.restore()};
-  (function loop(ms){requestAnimationFrame(loop);if(ms-last<(wet()?15:33))return;last=ms;
+  (function loop(ms){if(document.documentElement.classList.contains("hemat")){setTimeout(()=>loop(performance.now()),2000);return}requestAnimationFrame(loop);if(ms-last<(wet()?15:33))return;last=ms;
     const t=ms/1000,W=innerWidth,H=innerHeight,d=devicePixelRatio||1;
     if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
     x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
